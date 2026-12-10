@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <title>AceiiLab Polska</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="AceiiLab" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
     <span class="logo"><img src="media/Logo.png" alt="Logo AceiiLab Polska" width="1893" height="316"></span>
-    <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Otwórz menu">
-      <span></span><span></span><span></span>
-    </button>
     <nav class="nav-menu" id="nav-menu" aria-label="Nawigacja główna">
       <ul>
         <li><a href="#produkt">Jak działa</a></li>
@@ -20,9 +23,24 @@
         <li><a href="#tryby">Tryby</a></li>
         <li><a href="#dla-kogo">Dla kogo</a></li>
         <li><a href="#specyfikacja">Parametry</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
       </ul>
-      <a class="btn sm" href="#kontakt">Dowiedz się więcej</a>
+      <a class="btn sm nav-buy-button" id="shop-cart-open" href="#sklep" aria-controls="shop-cart-drawer" aria-expanded="false" aria-label="Kup teraz">
+        <span>Kup teraz</span>
+        <span class="nav-cart-count" id="shop-cart-count" aria-hidden="true" hidden>0</span>
+      </a>
     </nav>
+    <div class="header-actions">
+      <button class="shop-cart-icon-btn" id="shop-cart-icon-btn" type="button" aria-controls="shop-cart-drawer" aria-expanded="false" aria-label="Otwórz koszyk">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.3 7H6.1M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="shop-cart-icon-count" id="shop-cart-icon-count" aria-hidden="true" hidden>0</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -286,6 +304,64 @@
   </div>
 </section>
 
+<section class="band alt shop-section" id="sklep" aria-labelledby="shop-title">
+  <div class="wrap">
+    <span class="eyebrow">Sklep AceiiLab</span>
+    <h2 class="h2" id="shop-title">Sprzęt gotowy do gry.</h2>
+    <p class="sub">Poznaj robota tenisowego AceiiLab i jego możliwości.</p>
+
+    <div class="shop-grid is-single-showcase" id="shop-grid" role="region" tabindex="0" aria-busy="true" aria-label="Główny produkt sklepu">
+      <article class="shop-card shop-skeleton" aria-hidden="true">
+        <div class="shop-skeleton-image"></div>
+        <div class="shop-skeleton-line shop-skeleton-title"></div>
+        <div class="shop-skeleton-line"></div>
+        <div class="shop-skeleton-line shop-skeleton-short"></div>
+      </article>
+    </div>
+  </div>
+
+<section class="shop-accessories-section" id="shop-accessories-section" aria-labelledby="shop-accessories-title" hidden>
+  <div class="wrap">
+    <h2 class="h2" id="shop-accessories-title">Akcesoria do gry i treningu</h2>
+    <div class="shop-carousel shop-accessories-carousel" aria-label="Akcesoria do gry i treningu">
+      <button class="shop-carousel-button shop-carousel-prev" id="shop-accessories-prev" type="button" aria-controls="shop-accessories-grid" aria-label="Poprzednie akcesoria" hidden>‹</button>
+      <button class="shop-carousel-button shop-carousel-next" id="shop-accessories-next" type="button" aria-controls="shop-accessories-grid" aria-label="Następne akcesoria" hidden>›</button>
+      <div class="shop-grid shop-accessories-grid" id="shop-accessories-grid" role="region" tabindex="0" aria-busy="true" aria-label="Akcesoria do gry i treningu"></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop-bundles-section" id="shop-bundles-section" aria-labelledby="shop-bundles-title" hidden>
+  <div class="wrap">
+    <div id="shop-bundles-content"></div>
+  </div>
+</section>
+</section>
+
+<dialog class="shop-dialog" id="shop-product-dialog" aria-labelledby="shop-dialog-title">
+  <div class="shop-dialog-panel">
+    <div class="shop-dialog-content" id="shop-dialog-content">
+      <div class="shop-dialog-header">
+        <span class="shop-dialog-header-label">SZCZEGÓŁY PRODUKTU</span>
+        <button class="shop-dialog-close" id="shop-dialog-close" type="button" aria-label="Zamknij szczegóły produktu">×</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<aside class="shop-cart-drawer" id="shop-cart-drawer" aria-labelledby="shop-cart-title" aria-hidden="true">
+  <div class="shop-cart-overlay" data-shop-cart-close></div>
+  <div class="shop-cart-panel" role="dialog" aria-modal="true">
+    <div class="shop-cart-header">
+      <h2 id="shop-cart-title">Koszyk</h2>
+      <button class="shop-cart-close" type="button" aria-label="Zamknij koszyk" data-shop-cart-close>×</button>
+    </div>
+    <div class="shop-cart-content" id="shop-cart-content">
+      <p class="shop-cart-empty">Koszyk jest pusty.</p>
+    </div>
+  </div>
+</aside>
+
 <section class="band alt" id="faq">
   <div class="wrap">
     <span class="eyebrow">FAQ</span>
@@ -381,5 +457,6 @@
   </div>
 </footer>
 <script src="script.js" defer></script>
+<script src="shop.js" defer></script>
 </body>
 </html>
