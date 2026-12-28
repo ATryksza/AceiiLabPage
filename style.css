@@ -737,6 +737,9 @@ ul.list li b{color:var(--ink);font-weight:700}
   .shop-dialog-title{font-size:28px}
 }
 @media(max-width:570px){
+  .shop-dialog-purchase-row{flex-direction:column;align-items:stretch;gap:12px}
+  .shop-dialog-purchase-row .shop-add-button{width:100%;align-self:stretch;justify-content:center}
+  .shop-dialog-lowest-price{margin-top:8px;padding-top:0;border-top:0;text-align:center}
   .shop-dialog-gallery{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
   .shop-dialog-image-wrap{grid-area:auto;width:min(100%,50dvh);max-height:50dvh;margin-inline:auto}
   .shop-dialog-gallery.is-single-image .shop-dialog-image-wrap{width:min(100%,50dvh)}
