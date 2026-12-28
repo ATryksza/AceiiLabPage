@@ -1035,7 +1035,11 @@
     dialogContent.appendChild(gallery);
     dialogContent.appendChild(details);
 
+    dialogContent.scrollTop = 0;
+    detailsContent.scrollTop = 0;
     productDialog.showModal();
+    dialogContent.scrollTop = 0;
+    detailsContent.scrollTop = 0;
     function updateDialogLayoutOnResize() {
       updateDialogDescriptionCollapse();
       updateDialogScrollOverflow();
